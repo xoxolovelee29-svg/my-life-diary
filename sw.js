@@ -1,4 +1,4 @@
-const CACHE_NAME = 'my-life-diary-v48-bmi-bmr-weight-metrics';
+const CACHE_NAME = 'my-life-diary-v49-ledger-carry-forward';
 const APP_FILES = [
   './',
   './index.html',
