@@ -1,4 +1,4 @@
-const CACHE_NAME = 'my-life-diary-v49-ledger-carry-forward';
+const CACHE_NAME = 'my-life-diary-v50-checklist-calendar-sync';
 const APP_FILES = [
   './',
   './index.html',
