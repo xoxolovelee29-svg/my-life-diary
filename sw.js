@@ -1,4 +1,4 @@
-const CACHE_NAME = 'my-life-diary-v50-checklist-calendar-sync';
+const CACHE_NAME = 'my-life-diary-v51-custom-work-templates';
 const APP_FILES = [
   './',
   './index.html',
