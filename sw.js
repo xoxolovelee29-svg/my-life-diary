@@ -1,4 +1,4 @@
-const CACHE_NAME = 'my-life-diary-v51-custom-work-templates';
+const CACHE_NAME = 'my-life-diary-v52-minimal-settings';
 const APP_FILES = [
   './',
   './index.html',
