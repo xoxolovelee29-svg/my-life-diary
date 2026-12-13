@@ -1,4 +1,4 @@
-const CACHE_NAME = 'my-life-diary-v55-sunshine';
+const CACHE_NAME = 'my-life-diary-v61-lunar-calendar';
 const APP_FILES = [
   './',
   './index.html',

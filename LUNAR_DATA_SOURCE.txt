@@ -1,0 +1,6 @@
+한국 음력 및 간지 데이터
+- 한국천문연구원(KARI) 기준 데이터 기반
+- 생성/검증 라이브러리: korean-lunar-calendar (MIT License)
+- 표시 범위: 1900년 ~ 2050년(라이브러리 지원 범위 내)
+- 월 시작일, 윤달 여부, 일진 순환 데이터를 오프라인용으로 내장했습니다.
+- 원본 프로젝트: https://github.com/usingsky/korean_lunar_calendar_py
