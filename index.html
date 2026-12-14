@@ -581,7 +581,8 @@ function renderMonthlyStats(){
  let checklistDays=Object.keys(db.tasks).filter(d=>monthKey(d)===mk&&taskList(d).length);
  let checklistRate=checklistDays.length?Math.round(checklistDays.reduce((n,d)=>n+taskDone(d).rate,0)/checklistDays.length):null;
  const item=(label,value,unit,dec=0)=>`<div class="stat-card"><div class="stat-label">${label}</div><strong>${value===null?'기록 없음':Number(value).toLocaleString('ko-KR',{maximumFractionDigits:dec})+unit}</strong><small>${value===null?'기록을 입력하면 자동 집계돼':'이번 달 누적 실적'}</small></div>`;
- $('monthlyStats').innerHTML=item('근무 시간',Math.round(workMin/6)/10,'시간',1)+item('기도 완료',prayerDays,'일')+item('공부 시간',Math.round(studyMin/6)/10,'시간',1)+item('체중 변화',loss,'kg',1)+item('운동한 날',exerciseDays,'일')+item('운동 시간',Math.round(exerciseMin/6)/10,'시간',1)+item('부업 수익',income,'원')+item('데일리체크 평균달성률',checklistRate,'%')+item('가계부 수입',db.ledger.filter(x=>monthKey(x.date)===mk&&x.type==='income').reduce((n,x)=>n+Number(x.amount||0),0),'원')+item('가계부 지출',db.ledger.filter(x=>monthKey(x.date)===mk&&x.type==='expense').reduce((n,x)=>n+Number(x.amount||0),0),'원');
+ let prayerMin=trackerMinutesForMonth(mk,'prayer');
+ $('monthlyStats').innerHTML=item('기도 시간',Math.round(prayerMin/6)/10,'시간',1)+item('기도 완료',prayerDays,'일')+item('운동 시간',Math.round(exerciseMin/6)/10,'시간',1)+item('운동한 날',exerciseDays,'일')+item('체중 변화',loss,'kg',1)+item('부업 수익',income,'원')+item('공부 시간',Math.round(studyMin/6)/10,'시간',1)+item('데일리체크 평균달성률',checklistRate,'%')+item('가계부 수입',db.ledger.filter(x=>monthKey(x.date)===mk&&x.type==='income').reduce((n,x)=>n+Number(x.amount||0),0),'원')+item('가계부 지출',db.ledger.filter(x=>monthKey(x.date)===mk&&x.type==='expense').reduce((n,x)=>n+Number(x.amount||0),0),'원');
 }
 
 
