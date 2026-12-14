@@ -1,4 +1,4 @@
-const CACHE_NAME = 'my-life-diary-v62-lunar-calendar-white-swatch';
+const CACHE_NAME = 'my-life-diary-v63-worktype-label';
 const APP_FILES = [
   './',
   './index.html',
