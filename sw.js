@@ -1,4 +1,4 @@
-const CACHE_NAME = 'my-life-diary-v63-worktype-label';
+const CACHE_NAME = 'my-life-diary-v64-food-search-1000';
 const APP_FILES = [
   './',
   './index.html',
