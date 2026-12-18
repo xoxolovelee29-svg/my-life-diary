@@ -1,4 +1,4 @@
-const CACHE_NAME = 'my-life-diary-v66-worktype-archive-pink';
+const CACHE_NAME = 'my-life-diary-v67-no-weekly-work-default';
 const APP_FILES = [
   './',
   './index.html',
