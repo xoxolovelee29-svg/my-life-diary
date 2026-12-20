@@ -1,4 +1,4 @@
-const CACHE_NAME = 'my-life-diary-v67-no-weekly-work-default';
+const CACHE_NAME = 'my-life-diary-v67-ledger-edit-sort';
 const APP_FILES = [
   './',
   './index.html',
