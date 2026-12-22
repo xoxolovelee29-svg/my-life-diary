@@ -1,4 +1,4 @@
-const CACHE_NAME = 'my-life-diary-v67-ledger-edit-sort';
+const CACHE_NAME = 'my-life-diary-v68-template-archive-hidden';
 const APP_FILES = [
   './',
   './index.html',
