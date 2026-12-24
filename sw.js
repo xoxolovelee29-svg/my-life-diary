@@ -1,4 +1,4 @@
-const CACHE_NAME = 'my-life-diary-v68-template-archive-hidden';
+const CACHE_NAME = 'my-life-diary-v72-income-summary-only';
 const APP_FILES = [
   './',
   './index.html',
