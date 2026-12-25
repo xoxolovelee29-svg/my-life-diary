@@ -1,4 +1,4 @@
-const CACHE_NAME = 'my-life-diary-v74-calendar-legend-alert-fix';
+const CACHE_NAME = 'my-life-diary-v76-ledger-search';
 const APP_FILES = [
   './',
   './index.html',

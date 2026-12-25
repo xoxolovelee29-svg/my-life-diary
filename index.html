@@ -370,7 +370,7 @@ input[type=checkbox]:focus-visible{outline-color:#DDBFB3}
 .ledger-edit-actions button{min-width:88px}
 </style>
 
-</head><body><div class="app">
+<style>#ledgerAddPanel[hidden]{display:none!important}#ledgerAddPanel:not([hidden]){position:fixed;z-index:9998;top:50%;left:50%;transform:translate(-50%,-50%);width:min(92vw,480px);max-height:88vh;overflow:auto;box-shadow:0 0 0 100vmax rgba(25,25,25,.38),0 12px 40px rgba(0,0,0,.15);background:#fffdf9;}</style></head><body><div class="app">
 <header class="home-header"><div class="brand">MY LIFE DIARY</div><button class="iconbtn header-calendar-button" id="openCalendar" aria-label="기록 달력"><svg class="header-calendar-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2.5"/><path d="M7.5 3v4M16.5 3v4M3.5 9.5h17M8 13h.01M12 13h.01M16 13h.01M8 17h.01M12 17h.01"/></svg></button></header>
 <main>
 <section class="view active" id="home"><div class="hero"><div class="hero-sun" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="19"/><g stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d="M50 7v12M50 81v12M7 50h12M81 50h12M20 20l9 9M71 71l9 9M80 20l-9 9M29 71l-9 9"/></g><path d="M37 55c4 5 8 7 13 7s10-2 13-7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></div><div class="hero-date" id="todayLabel"></div><div class="row hero-metrics"><div class="big" id="percent">0%</div><b id="count">0 / 0</b></div><div class="bar"><i id="progress"></i></div></div>
@@ -423,8 +423,10 @@ input[type=checkbox]:focus-visible{outline-color:#DDBFB3}
 <section class="view" id="ledger">
 <div class="row"><div><h2>가계부</h2><p class="muted" style="margin:0">수입과 지출을 간단하게 기록해.</p></div><span class="chip">수입 · 지출</span></div>
 <div class="panel"><div class="row"><button class="btn light small" id="ledgerPrev">‹</button><h3 id="ledgerMonth" style="margin:0"></h3><button class="btn light small" id="ledgerNext">›</button></div><div class="grid" style="margin-top:12px"><div class="metric"><small>지난달에서 이월</small><strong id="ledgerCarry">0원</strong></div><div class="metric"><small>현재 사용 가능 잔액</small><strong id="ledgerBalance">0원</strong></div></div><div class="grid" style="margin-top:9px"><div class="metric"><small>이번 달 총수입</small><strong id="ledgerIncome" style="color:#6F9F70">0원</strong></div><div class="metric"><small>이번 달 총지출</small><strong id="ledgerExpense">0원</strong></div></div></div>
-<div class="panel"><h3>거래 추가</h3><div class="row"><div class="field"><label>구분</label><select id="ledgerType"><option value="income">수입</option><option value="expense">지출</option></select></div><div class="field"><label>날짜</label><input id="ledgerDate" type="date"></div></div><div class="row" style="margin-top:8px"><div class="field"><label>금액</label><input id="ledgerAmount" type="number" min="1" placeholder="금액 입력"></div><div class="field"><label>카테고리</label><select id="ledgerCategory"></select></div></div><div class="field" style="margin-top:8px"><label>내용</label><input id="ledgerNote" placeholder="예: 월급, 식비, 교통비"></div><button class="btn" id="saveLedger" style="margin-top:10px">＋ 거래 저장</button></div>
-<div class="panel"><div class="row"><h3 style="margin:0">이번 달 거래</h3><span class="chip" id="ledgerCount">0건</span></div><div id="ledgerList"></div></div>
+<div class="row" style="margin:10px 0"><button class="btn" id="ledgerAddIncome">＋ 수입 기록</button><button class="btn light" id="ledgerAddExpense">＋ 지출 기록</button></div>
+<div class="panel" id="ledgerAddPanel" hidden><div class="row"><h3>거래 추가</h3><button class="btn light small" id="ledgerAddClose">닫기</button></div><div class="row"><div class="field"><label>구분</label><select id="ledgerType"><option value="income">수입</option><option value="expense">지출</option></select></div><div class="field"><label>날짜</label><input id="ledgerDate" type="date"></div></div><div class="field" style="margin-top:8px"><label>시간</label><input id="ledgerTime" type="time"></div><div class="row" style="margin-top:8px"><div class="field"><label>금액</label><input id="ledgerAmount" type="number" min="1" placeholder="금액 입력"></div><div class="field"><label>카테고리</label><select id="ledgerCategory"></select></div></div><div class="field" style="margin-top:8px"><label>내용</label><input id="ledgerNote" placeholder="예: 월급, 식비, 교통비"></div><button class="btn" id="saveLedger" style="margin-top:10px">＋ 거래 저장</button></div>
+<div class="panel"><div class="row"><h3 style="margin:0">이번 달 거래</h3><span class="chip" id="ledgerCount">0건</span></div><div class="row" style="margin:10px 0"><input id="ledgerSearch" placeholder="거래명·카테고리 검색" style="flex:1;min-width:0"><select id="ledgerScope" aria-label="검색 기간"><option value="month">선택 월</option><option value="all">전체 기간</option></select></div>
+<div class="row" style="margin:8px 0"><button class="btn light small" data-ledger-filter="all">전체</button><button class="btn light small" data-ledger-filter="income">수입</button><button class="btn light small" data-ledger-filter="expense">지출</button></div><div id="ledgerResultTotals" class="muted" style="margin:8px 0"></div><div id="ledgerList"></div></div>
 <div class="ledger-edit-backdrop" id="ledgerEditBackdrop" aria-hidden="true">
  <div class="ledger-edit-modal" role="dialog" aria-modal="true" aria-labelledby="ledgerEditTitle">
   <h3 id="ledgerEditTitle">거래 수정</h3>
@@ -432,6 +434,7 @@ input[type=checkbox]:focus-visible{outline-color:#DDBFB3}
    <div class="field"><label for="ledgerEditType">구분</label><select id="ledgerEditType"><option value="income">수입</option><option value="expense">지출</option></select></div>
    <div class="field"><label for="ledgerEditDate">날짜</label><input id="ledgerEditDate" type="date"></div>
   </div>
+  <div class="field" style="margin-top:9px"><label>시간</label><input id="ledgerEditTime" type="time"></div>
   <div class="row" style="margin-top:9px">
    <div class="field"><label for="ledgerEditAmount">금액</label><input id="ledgerEditAmount" type="number" min="1" placeholder="금액 입력"></div>
    <div class="field"><label for="ledgerEditCategory">카테고리</label><select id="ledgerEditCategory"></select></div>
@@ -600,7 +603,7 @@ function renderWorkTemplateEditor(){
  host.querySelectorAll('[data-calendar-color]').forEach(b=>b.onclick=()=>{let form=b.closest('.work-template-form'),select=form?.querySelector('[data-template-calendar-color]');if(!select)return;select.value=b.dataset.calendarColor;form.querySelectorAll('[data-calendar-color]').forEach(x=>x.classList.toggle('selected',x===b));}); host.querySelectorAll('[data-template-calendar-color]').forEach(sel=>sel.onchange=()=>{let form=sel.closest('.work-template-form');form?.querySelectorAll('[data-calendar-color]').forEach(b=>b.classList.toggle('selected',b.dataset.calendarColor===sel.value));}); host.querySelectorAll('[data-template-edit]').forEach(b=>b.onclick=()=>{let f=$(`templateForm_${b.dataset.templateEdit}`);if(f)f.hidden=!f.hidden});
  host.querySelectorAll('[data-template-cancel]').forEach(b=>b.onclick=()=>renderWorkTemplateEditor());
  host.querySelectorAll('[data-shift-add]').forEach(b=>b.onclick=()=>{let box=b.closest('.work-template-form').querySelector('.template-shifts');let row=document.createElement('div');row.className='template-shift-row';row.setAttribute('data-shift-row','');row.innerHTML='<div class="field"><label>활동명</label><input type="text" data-shift-name maxlength="24" placeholder="예: 공부"></div><div class="field"><label>시작</label><input type="time" data-shift-start value="09:00"></div><div class="field"><label>종료</label><input type="time" data-shift-end value="10:00"></div><button type="button" class="btn danger small template-shift-remove" data-shift-remove>삭제</button>';box.appendChild(row);});
- host.querySelectorAll('[data-shift-remove]').forEach(b=>b.onclick=()=>b.closest('[data-shift-row]').remove());
+ host.querySelectorAll('.template-shifts').forEach(box=>box.onclick=e=>{const b=e.target.closest('[data-shift-remove]');if(!b||!box.contains(b))return;e.preventDefault();b.closest('[data-shift-row]')?.remove()});
  host.querySelectorAll('[data-template-save]').forEach(b=>b.onclick=()=>{let id=b.dataset.templateSave,t=list.find(x=>x.id===id),form=$(`templateForm_${id}`),name=form.querySelector('[data-template-name]').value.trim();if(!name)return alert('시간표 이름을 입력해줘.');let calendarColor=form.querySelector('[data-template-calendar-color]')?.value||defaultCalendarColor(id);let shifts=[];for(let row of form.querySelectorAll('[data-shift-row]')){let n=row.querySelector('[data-shift-name]').value.trim(),a=row.querySelector('[data-shift-start]').value,z=row.querySelector('[data-shift-end]').value;if(!n||!a||!z)return alert('각 시간 구간의 활동명과 시작·종료 시간을 입력해줘.');let isBaemin=/배민/i.test(n);shifts.push({id:`${id}_shift_${shifts.length}_${Date.now()}`,name:n,start:a,end:z,color:isBaemin?'#dceeff':'#eeeeee',kind:'work'})}t.name=name;t.shifts=shifts;t.calendarColor=calendarColor;for(let d of Object.keys(db.workTypes||{})){if(db.workTypes[d]===id&&d===currentDate)db.workShifts[d]=defaultWorkShifts(id)}save();renderWorkTemplateEditor();renderWorkTemplateOptions(db.workTypes[currentDate]||id);renderTimeTracker()});
  host.querySelectorAll('[data-template-delete]').forEach(b=>b.onclick=()=>{let t=list.find(x=>x.id===b.dataset.templateDelete);if(!t||t.archived)return;if(!confirm(`'${t.name}' 시간표를 사용 종료할까? 과거 날짜의 근무유형·시간 구간·달력 색상은 그대로 보존되고, 앞으로 선택 목록에서는 제외돼.`))return;t.archived=true;save();renderWorkTemplateEditor();renderWorkTemplateOptions(db.workTypes[currentDate]||'');renderTimeTracker();renderCalendar()});
 }
@@ -651,15 +654,22 @@ function renderGoals(){
  document.querySelectorAll('[data-goal-del]').forEach(b=>b.onclick=()=>{if(confirm('이 목표를 삭제할까?')){db.longGoals=db.longGoals.filter(g=>g.id!==b.dataset.goalDel);save()}});
  document.querySelectorAll('[data-ms-del]').forEach(b=>b.onclick=()=>{if(selected){selected.milestones=selected.milestones.filter(m=>m.id!==b.dataset.msDel);save()}});
 }
+let ledgerFilter='all';
 function renderLedger(){
  let mk=ledgerDateObj.toISOString().slice(0,7);$('ledgerMonth').textContent=mk.replace('-','년 ')+'월';
- let rows=db.ledger.filter(x=>monthKey(x.date)===mk).sort((a,b)=>{let d=b.date.localeCompare(a.date);if(d)return d;let ta=Number(a.createdAt)||Number(String(a.id||'').replace(/^ld/,''))||0,tb=Number(b.createdAt)||Number(String(b.id||'').replace(/^ld/,''))||0;return tb-ta;});
+ let rows=db.ledger.filter(x=>monthKey(x.date)===mk).sort((a,b)=>{let d=b.date.localeCompare(a.date);if(d)return d;let tt=(b.time||'').localeCompare(a.time||'');if(tt)return tt;let ta=Number(a.createdAt)||Number(String(a.id||'').replace(/^ld/,''))||0,tb=Number(b.createdAt)||Number(String(b.id||'').replace(/^ld/,''))||0;return tb-ta;});
  let monthStart=mk+'-01',monthEnd=mk+'-31';
  let carryRows=db.ledger.filter(x=>x.date<monthStart);
  let carry=carryRows.reduce((n,x)=>n+(x.type==='income'?1:-1)*Number(x.amount||0),0);
  let inc=rows.filter(x=>x.type==='income').reduce((n,x)=>n+Number(x.amount),0),exp=rows.filter(x=>x.type==='expense').reduce((n,x)=>n+Number(x.amount),0);
  $('ledgerCarry').textContent=fmt(carry);$('ledgerIncome').textContent=fmt(inc);$('ledgerExpense').textContent=fmt(exp);$('ledgerBalance').textContent=fmt(carry+inc-exp);$('ledgerCount').textContent=rows.length+'건';
- $('ledgerList').innerHTML=rows.map(x=>`<div class="ledger-row row"><div style="min-width:0"><b>${safeText(x.note||x.category)}</b><div class="muted">${x.date} · ${safeText(x.category)}</div></div><div style="text-align:right;white-space:nowrap"><b style="color:${x.type==='income'?'#6F9F70':'#444'}">${x.type==='income'?'+':'−'}${fmt(x.amount)}</b><div class="goal-actions" style="justify-content:flex-end"><button class="btn light small" data-ledger-edit="${x.id}">수정</button><button class="btn danger small" data-ledger-del="${x.id}">삭제</button></div></div></div>`).join('')||'<p class="muted">이번 달 거래가 없어.</p>';
+ const q=$('ledgerSearch').value.trim().toLowerCase(), scope=$('ledgerScope').value;
+ const shown=(scope==='all'?db.ledger.slice().sort((a,b)=>b.date.localeCompare(a.date)||(b.time||'').localeCompare(a.time||'')||(Number(b.createdAt)||0)-(Number(a.createdAt)||0)):rows).filter(x=>(ledgerFilter==='all'||x.type===ledgerFilter)&&[x.note,x.category].some(v=>String(v||'').toLowerCase().includes(q)));
+ $('ledgerCount').textContent=shown.length+'건';
+ const shownInc=shown.filter(x=>x.type==='income').reduce((n,x)=>n+Number(x.amount||0),0),shownExp=shown.filter(x=>x.type==='expense').reduce((n,x)=>n+Number(x.amount||0),0);
+ $('ledgerResultTotals').textContent='조회 수입 '+fmt(shownInc)+' · 지출 '+fmt(shownExp);
+ document.querySelectorAll('[data-ledger-filter]').forEach(b=>{b.classList.toggle('light',b.dataset.ledgerFilter!==ledgerFilter);b.setAttribute('aria-pressed',String(b.dataset.ledgerFilter===ledgerFilter))});
+ $('ledgerList').innerHTML=shown.map(x=>`<div class="ledger-row row"><div style="min-width:0"><b>${safeText(x.note||x.category)}</b><div class="muted">${x.date}${x.time?' · '+safeText(x.time):''} · ${safeText(x.category)}</div></div><div style="text-align:right;white-space:nowrap"><b style="color:${x.type==='income'?'#6F9F70':'#444'}">${x.type==='income'?'+':'−'}${fmt(x.amount)}</b><div class="goal-actions" style="justify-content:flex-end"><button class="btn light small" data-ledger-edit="${x.id}">수정</button><button class="btn danger small" data-ledger-del="${x.id}">삭제</button></div></div></div>`).join('')||'<p class="muted">이번 달 거래가 없어.</p>';
  document.querySelectorAll('[data-ledger-edit]').forEach(b=>b.onclick=()=>openLedgerEditor(b.dataset.ledgerEdit));
  document.querySelectorAll('[data-ledger-del]').forEach(b=>b.onclick=()=>{if(confirm('이 거래를 삭제할까?')){db.ledger=db.ledger.filter(x=>x.id!==b.dataset.ledgerDel);save()}});
 }
@@ -677,7 +687,7 @@ function openLedgerEditor(id){
  const x=db.ledger.find(v=>String(v.id)===String(id));if(!x)return;
  editingLedgerId=x.id;
  $('ledgerEditType').value=x.type||'expense';updateLedgerEditCategories();
- $('ledgerEditDate').value=x.date||today();
+ $('ledgerEditDate').value=x.date||today();$('ledgerEditTime').value=x.time||'';
  $('ledgerEditAmount').value=Number(x.amount)||'';
  $('ledgerEditCategory').value=x.category||'기타';
  $('ledgerEditNote').value=x.note||'';
@@ -695,7 +705,7 @@ $('ledgerEditSave').onclick=()=>{
  const x=db.ledger.find(v=>String(v.id)===String(editingLedgerId));if(!x)return;
  const amount=Number($('ledgerEditAmount').value),date=$('ledgerEditDate').value;
  if(!date||!Number.isFinite(amount)||amount<=0){alert('날짜와 올바른 금액을 입력해줘.');return}
- x.type=$('ledgerEditType').value;x.date=date;x.amount=amount;
+ x.type=$('ledgerEditType').value;x.date=date;x.amount=amount;x.time=$('ledgerEditTime').value;
  x.category=$('ledgerEditCategory').value;x.note=$('ledgerEditNote').value.trim();
  ledgerDateObj=new Date(date+'T12:00:00');
  closeLedgerEditor();save();
@@ -737,8 +747,12 @@ $('growthPeriod').onchange=renderGrowthExtras;$('growthYear').value=today().slic
 $('addTimeline').onclick=()=>{let title=prompt('성취나 기억할 일의 제목을 입력해줘.');if(!title?.trim())return;let date=prompt('날짜를 입력해줘 (YYYY-MM-DD)',today());if(!date||!/^\d{4}-\d{2}-\d{2}$/.test(date))return alert('날짜 형식을 확인해줘.');let memo=prompt('간단한 설명 (선택)')||'';db.growthTimeline.push({id:'tl'+Date.now(),title:title.trim(),date,memo});save()};
 function updateLedgerCategories(){let type=$('ledgerType').value,opts=type==='income'?['급여','유튜브','인스타그램','네이버 클립','기타']:['주거비','식비','교통비','통신비','보험료','대출·카드','쇼핑','기타'];$('ledgerCategory').innerHTML=opts.map(x=>`<option>${x}</option>`).join('')}
 $('ledgerType').onchange=updateLedgerCategories;updateLedgerCategories();$('ledgerDate').value=today();
-$('saveLedger').onclick=()=>{let amount=Number($('ledgerAmount').value),date=$('ledgerDate').value;if(!date||!Number.isFinite(amount)||amount<=0)return alert('날짜와 올바른 금액을 입력해줘.');const createdAt=Date.now();db.ledger.push({id:'ld'+createdAt,createdAt,type:$('ledgerType').value,date,amount,category:$('ledgerCategory').value,note:$('ledgerNote').value.trim()});ledgerDateObj=new Date(date+'T12:00:00');$('ledgerAmount').value='';$('ledgerNote').value='';save()};
-$('ledgerPrev').onclick=()=>{ledgerDateObj.setDate(1);ledgerDateObj.setMonth(ledgerDateObj.getMonth()-1);renderLedger()};$('ledgerNext').onclick=()=>{ledgerDateObj.setDate(1);ledgerDateObj.setMonth(ledgerDateObj.getMonth()+1);renderLedger()};
+$('saveLedger').onclick=()=>{let amount=Number($('ledgerAmount').value),date=$('ledgerDate').value;if(!date||!Number.isFinite(amount)||amount<=0)return alert('날짜와 올바른 금액을 입력해줘.');const createdAt=Date.now();db.ledger.push({id:'ld'+createdAt,createdAt,time:$('ledgerTime').value,type:$('ledgerType').value,date,amount,category:$('ledgerCategory').value,note:$('ledgerNote').value.trim()});ledgerDateObj=new Date(date+'T12:00:00');$('ledgerAmount').value='';$('ledgerNote').value='';$('ledgerAddPanel').hidden=true;save()};
+$('ledgerSearch').oninput=renderLedger;$('ledgerScope').onchange=renderLedger;
+ document.querySelectorAll('[data-ledger-filter]').forEach(b=>b.onclick=()=>{ledgerFilter=b.dataset.ledgerFilter;renderLedger()});
+ function openLedgerAdd(type){$('ledgerType').value=type;updateLedgerCategories();$('ledgerDate').value=today();$('ledgerTime').value=new Date().toTimeString().slice(0,5);$('ledgerAddPanel').hidden=false;$('ledgerAmount').focus()}
+ $('ledgerAddIncome').onclick=()=>openLedgerAdd('income');$('ledgerAddExpense').onclick=()=>openLedgerAdd('expense');$('ledgerAddClose').onclick=()=>$('ledgerAddPanel').hidden=true;
+ $('ledgerPrev').onclick=()=>{ledgerDateObj.setDate(1);ledgerDateObj.setMonth(ledgerDateObj.getMonth()-1);renderLedger()};$('ledgerNext').onclick=()=>{ledgerDateObj.setDate(1);ledgerDateObj.setMonth(ledgerDateObj.getMonth()+1);renderLedger()};
 
 // 수익 기록은 기존 채널·웹소설·쇼핑 기록과 별도로 보관하며 합계에 한 번만 반영한다.
 db.earningEntries||=[];db.settings.earningSources||=[{id:'label',name:'데이터라벨링',mode:'qty',rate:300,unit:'개'},{id:'youtube',name:'유튜브',mode:'amount'},{id:'shopping',name:'쇼핑',mode:'amount'},{id:'novel',name:'웹소설',mode:'amount'},{id:'manuscript',name:'원고',mode:'qty',rate:20000,unit:'편'}];
