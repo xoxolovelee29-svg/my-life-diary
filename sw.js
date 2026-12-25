@@ -1,4 +1,4 @@
-const CACHE_NAME = 'my-life-diary-v72-income-summary-only';
+const CACHE_NAME = 'my-life-diary-v73-tracker-delete-fix';
 const APP_FILES = [
   './',
   './index.html',
