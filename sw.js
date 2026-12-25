@@ -1,4 +1,4 @@
-const CACHE_NAME = 'my-life-diary-v73-tracker-delete-fix';
+const CACHE_NAME = 'my-life-diary-v74-calendar-legend-alert-fix';
 const APP_FILES = [
   './',
   './index.html',
