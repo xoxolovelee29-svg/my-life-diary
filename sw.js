@@ -1,4 +1,4 @@
-const CACHE_NAME = 'my-life-diary-v78-ledger-analysis-visible';
+const CACHE_NAME = 'my-life-diary-v79-ledger-sort';
 const APP_FILES = [
   './',
   './index.html',

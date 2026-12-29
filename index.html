@@ -428,7 +428,7 @@ input[type=checkbox]:focus-visible{outline-color:#DDBFB3}
 <div class="panel" id="ledgerAddPanel" hidden><div class="row"><h3>거래 추가</h3><button class="btn light small" id="ledgerAddClose">닫기</button></div><div class="row"><div class="field"><label>구분</label><select id="ledgerType"><option value="income">수입</option><option value="expense">지출</option></select></div><div class="field"><label>날짜</label><input id="ledgerDate" type="date"></div></div><div class="row" style="margin-top:8px"><div class="field"><label>금액</label><input id="ledgerAmount" type="number" min="1" placeholder="금액 입력"></div><div class="field"><label>카테고리</label><select id="ledgerCategory"></select></div></div><div class="field" style="margin-top:8px"><label>내용</label><input id="ledgerNote" placeholder="예: 월급, 식비, 교통비"></div><button class="btn" id="saveLedger" style="margin-top:10px">＋ 거래 저장</button></div>
 <details id="ledgerAnalysis" class="panel" style="margin:10px 0"><summary style="cursor:pointer;font-weight:600;display:flex;align-items:center;justify-content:space-between;list-style:none"><span>월별 지출 분석</span><span class="ledger-analysis-arrow" aria-hidden="true">▾</span></summary><div id="ledgerAnalysisBody" style="margin-top:10px"></div></details>
 <div class="panel"><div class="row"><h3 style="margin:0">이번 달 거래</h3><span class="chip" id="ledgerCount">0건</span></div><div class="row" style="margin:10px 0"><input id="ledgerSearch" placeholder="거래명·카테고리 검색" style="flex:1;min-width:0"><select id="ledgerScope" aria-label="검색 기간"><option value="month">선택 월</option><option value="all">전체 기간</option></select></div>
-<div class="row" style="margin:8px 0"><button class="btn light small" data-ledger-filter="all">전체</button><button class="btn light small" data-ledger-filter="income">수입</button><button class="btn light small" data-ledger-filter="expense">지출</button></div><div id="ledgerResultTotals" class="muted" style="margin:8px 0"></div><div id="ledgerList"></div></div>
+<div class="row" style="margin:8px 0;align-items:center"><div class="row" style="gap:6px"><button class="btn light small" data-ledger-filter="all">전체</button><button class="btn light small" data-ledger-filter="income">수입</button><button class="btn light small" data-ledger-filter="expense">지출</button></div><label for="ledgerSort" class="muted" style="margin-left:auto;white-space:nowrap">보기 설정</label><select id="ledgerSort" aria-label="거래 정렬 방식" style="max-width:145px"><option value="date">날짜순</option><option value="amount-desc">금액 높은 순</option><option value="amount-asc">금액 낮은 순</option></select></div><div id="ledgerResultTotals" class="muted" style="margin:8px 0"></div><div id="ledgerList"></div></div>
 <div class="ledger-edit-backdrop" id="ledgerEditBackdrop" aria-hidden="true">
  <div class="ledger-edit-modal" role="dialog" aria-modal="true" aria-labelledby="ledgerEditTitle">
   <h3 id="ledgerEditTitle">거래 수정</h3>
@@ -666,7 +666,14 @@ function renderLedger(){
  let inc=rows.filter(x=>x.type==='income').reduce((n,x)=>n+Number(x.amount),0),exp=rows.filter(x=>x.type==='expense').reduce((n,x)=>n+Number(x.amount),0);
  $('ledgerCarry').textContent=fmt(carry);$('ledgerIncome').textContent=fmt(inc);$('ledgerExpense').textContent=fmt(exp);$('ledgerBalance').textContent=fmt(carry+inc-exp);$('ledgerCount').textContent=rows.length+'건';
  const q=$('ledgerSearch').value.trim().toLowerCase(), scope=$('ledgerScope').value;
- const shown=(scope==='all'?db.ledger.slice().sort((a,b)=>b.date.localeCompare(a.date)||(Number(b.createdAt)||0)-(Number(a.createdAt)||0)):rows).filter(x=>(ledgerFilter==='all'||x.type===ledgerFilter)&&[x.note,x.category].some(v=>String(v||'').toLowerCase().includes(q)));
+ const sortMode=$('ledgerSort')?.value||'date';
+ const shown=(scope==='all'?db.ledger.slice():rows.slice()).filter(x=>(ledgerFilter==='all'||x.type===ledgerFilter)&&[x.note,x.category].some(v=>String(v||'').toLowerCase().includes(q)));
+ const createdTime=x=>Number(x.createdAt)||Number(String(x.id||'').replace(/^ld/,''))||0;
+ shown.sort((a,b)=>{
+   if(sortMode==='amount-desc')return Math.abs(Number(b.amount)||0)-Math.abs(Number(a.amount)||0)||b.date.localeCompare(a.date)||createdTime(b)-createdTime(a);
+   if(sortMode==='amount-asc')return Math.abs(Number(a.amount)||0)-Math.abs(Number(b.amount)||0)||b.date.localeCompare(a.date)||createdTime(b)-createdTime(a);
+   return b.date.localeCompare(a.date)||createdTime(b)-createdTime(a);
+ });
  const expenseGroups=new Map();
  rows.filter(x=>x.type==='expense').forEach(x=>{const cat=x.category||'기타';expenseGroups.set(cat,(expenseGroups.get(cat)||0)+(Number(x.amount)||0))});
  const expenseTotal=[...expenseGroups.values()].reduce((a,b)=>a+b,0);
@@ -754,7 +761,7 @@ $('addTimeline').onclick=()=>{let title=prompt('성취나 기억할 일의 제�
 function updateLedgerCategories(){let type=$('ledgerType').value,opts=type==='income'?['급여','유튜브','인스타그램','네이버 클립','기타']:['주거비','식비','교통비','통신비','보험료','대출·카드','쇼핑','기타'];$('ledgerCategory').innerHTML=opts.map(x=>`<option>${x}</option>`).join('')}
 $('ledgerType').onchange=updateLedgerCategories;updateLedgerCategories();$('ledgerDate').value=today();
 $('saveLedger').onclick=()=>{let amount=Number($('ledgerAmount').value),date=$('ledgerDate').value;if(!date||!Number.isFinite(amount)||amount<=0)return alert('날짜와 올바른 금액을 입력해줘.');const createdAt=Date.now();db.ledger.push({id:'ld'+createdAt,createdAt,type:$('ledgerType').value,date,amount,category:$('ledgerCategory').value,note:$('ledgerNote').value.trim()});ledgerDateObj=new Date(date+'T12:00:00');$('ledgerAmount').value='';$('ledgerNote').value='';$('ledgerAddPanel').hidden=true;save()};
-$('ledgerSearch').oninput=renderLedger;$('ledgerScope').onchange=renderLedger;
+$('ledgerSearch').oninput=renderLedger;$('ledgerScope').onchange=renderLedger;$('ledgerSort').onchange=renderLedger;
  document.querySelectorAll('[data-ledger-filter]').forEach(b=>b.onclick=()=>{ledgerFilter=b.dataset.ledgerFilter;renderLedger()});
  function openLedgerAdd(type){$('ledgerType').value=type;updateLedgerCategories();$('ledgerDate').value=today();$('ledgerAddPanel').hidden=false;$('ledgerAmount').focus()}
  $('ledgerAddIncome').onclick=()=>openLedgerAdd('income');$('ledgerAddExpense').onclick=()=>openLedgerAdd('expense');$('ledgerAddClose').onclick=()=>$('ledgerAddPanel').hidden=true;
