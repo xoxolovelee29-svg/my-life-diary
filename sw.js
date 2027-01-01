@@ -1,4 +1,4 @@
-const CACHE_NAME = 'my-life-diary-v79-ledger-sort';
+const CACHE_NAME = 'my-life-diary-v79-checklist-archive-prayer-cycles';
 const APP_FILES = [
   './',
   './index.html',
